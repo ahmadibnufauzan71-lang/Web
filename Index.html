@@ -1,0 +1,465 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Tugas Informatika - Zaki Daryanto</title>
+    <style>
+        * {
+            box-sizing: border-box;
+            margin: 0;
+            padding: 0;
+            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+        }
+
+        body {
+            background-color: #f1f5f9;
+            color: #1e293b;
+            line-height: 1.6;
+            padding: 15px;
+        }
+
+        /* IDENTITAS SISWA DI ATAS SENDIRI */
+        .top-identity {
+            background-color: #0f172a;
+            color: #ffffff;
+            padding: 20px;
+            border-radius: 12px;
+            margin-bottom: 20px;
+            box-shadow: 0 4px 6px -1px rgba(0, 0, 0, 0.1);
+            border-bottom: 4px solid #38bdf8;
+        }
+
+        .top-identity h3 {
+            color: #94a3b8;
+            font-size: 0.85rem;
+            text-transform: uppercase;
+            letter-spacing: 1px;
+            margin-bottom: 12px;
+        }
+
+        .identity-details {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(180px, 1fr));
+            gap: 10px;
+        }
+
+        .identity-item {
+            background-color: #1e293b;
+            padding: 10px 14px;
+            border-radius: 8px;
+            border: 1px solid #334155;
+        }
+
+        .identity-item span.label {
+            color: #94a3b8;
+            font-size: 0.8rem;
+            display: block;
+        }
+
+        .identity-item span.value {
+            color: #38bdf8;
+            font-weight: bold;
+            font-size: 1rem;
+        }
+
+        /* HEADER JUDUL TUGAS */
+        header {
+            background-color: #ffffff;
+            border: 1px solid #e2e8f0;
+            padding: 20px 15px;
+            text-align: center;
+            border-radius: 12px;
+            margin-bottom: 25px;
+            box-shadow: 0 1px 3px 0 rgba(0, 0, 0, 0.1);
+        }
+
+        header h1 {
+            font-size: 1.8rem;
+            color: #0284c7;
+            margin-bottom: 5px;
+        }
+
+        header p {
+            color: #64748b;
+            font-size: 0.95rem;
+        }
+
+        section {
+            background: #ffffff;
+            padding: 20px;
+            border-radius: 12px;
+            margin-bottom: 25px;
+            box-shadow: 0 1px 3px 0 rgba(0, 0, 0, 0.1);
+        }
+
+        h2 {
+            color: #0284c7;
+            font-size: 1.4rem;
+            border-bottom: 2px solid #bae6fd;
+            padding-bottom: 8px;
+            margin-bottom: 20px;
+        }
+
+        /* GRID KARTU KOMPONEN (25 ITEM) */
+        .grid-container {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(260px, 1fr));
+            gap: 20px;
+        }
+
+        .card {
+            border: 1px solid #e2e8f0;
+            border-radius: 10px;
+            overflow: hidden;
+            background: #ffffff;
+            transition: transform 0.2s, box-shadow 0.2s;
+        }
+
+        .card:hover {
+            transform: translateY(-4px);
+            box-shadow: 0 10px 15px -3px rgba(0, 0, 0, 0.1);
+        }
+
+        .card img {
+            width: 100%;
+            height: 170px;
+            object-fit: cover;
+            border-bottom: 1px solid #e2e8f0;
+        }
+
+        .card-content {
+            padding: 15px;
+        }
+
+        .card-title {
+            font-size: 1.05rem;
+            font-weight: bold;
+            color: #0f172a;
+            margin-bottom: 8px;
+        }
+
+        .card-text {
+            font-size: 0.88rem;
+            color: #475569;
+        }
+
+        /* STYLING LANGKAH PERAKITAN */
+        ol.steps {
+            padding-left: 20px;
+        }
+
+        ol.steps li {
+            margin-bottom: 14px;
+            font-size: 0.95rem;
+            color: #334155;
+        }
+
+        ol.steps li strong {
+            color: #0369a1;
+        }
+
+        code {
+            background-color: #f1f5f9;
+            color: #0f172a;
+            padding: 2px 6px;
+            border-radius: 4px;
+            font-family: monospace;
+            font-size: 0.85rem;
+        }
+
+        footer {
+            text-align: center;
+            padding: 15px;
+            color: #64748b;
+            font-size: 0.85rem;
+        }
+    </style>
+</head>
+<body>
+
+    <!-- IDENTITAS SISWA DI ATAS SENDIRI -->
+    <div class="top-identity">
+        <h3>Identitas Pembuat Tugas</h3>
+        <div class="identity-details">
+            <div class="identity-item">
+                <span class="label">Nama Lengkap</span>
+                <span class="value">AHMAD IBNU FAUZAN</span>
+            </div>
+            <div class="identity-item">
+                <span class="label">Kelas</span>
+                <span class="value">X TKJ 2</span>
+            </div>
+            <div class="identity-item">
+                <span class="label">No. Absen</span>
+                <span class="value">04</span>
+            </div>
+            <div class="identity-item">
+                <span class="label">Mata Pelajaran</span>
+                <span class="value" style="color: #ffffff;">Informatika</span>
+            </div>
+        </div>
+    </div>
+
+    <!-- HEADER JUDUL -->
+    <header>
+        <h1>25 Komponen & Perakitan Komputer</h1>
+        <p>Media Pembelajaran Lengkap Hardware Komputer dan Tata Cara Perakitan PC</p>
+    </header>
+
+    <!-- BAGIAN 1: 25 KOMPONEN KOMPUTER -->
+    <section>
+        <h2>1. 25 Komponen Komputer & Penjelasannya</h2>
+        <div class="grid-container">
+            
+            <!-- 1. CPU -->
+            <div class="card">
+                <img src="https://images.unsplash.com/photo-1591799264318-7e6ef8ddb7ea?w=500" alt="Processor CPU">
+                <div class="card-content">
+                    <div class="card-title">1. Processor (CPU)</div>
+                    <p class="card-text">Otak utama komputer yang mengolah semua instruksi program, perhitungan matematika, dan kontrol logika sistem.</p>
+                </div>
+            </div>
+
+            <!-- 2. Motherboard -->
+            <div class="card">
+                <img src="https://images.unsplash.com/photo-1555680202-c86f0e12f086?w=500" alt="Motherboard">
+                <div class="card-content">
+                    <div class="card-title">2. Motherboard</div>
+                    <p class="card-text">Papan sirkuit utama tempat menghubungkan seluruh perangkat keras komputer agar dapat berkomunikasi.</p>
+                </div>
+            </div>
+
+            <!-- 3. RAM -->
+            <div class="card">
+                <img src="https://images.unsplash.com/photo-1562976540-1502c2145186?w=500" alt="RAM Memory">
+                <div class="card-content">
+                    <div class="card-title">3. RAM (Memory)</div>
+                    <p class="card-text">Media penyimpanan data sementara berkecepatan tinggi yang digunakan CPU saat program sedang berjalan.</p>
+                </div>
+            </div>
+
+            <!-- 4. SSD -->
+            <div class="card">
+                <img src="https://images.unsplash.com/photo-1597872200969-2b65d56bd16b?w=500" alt="SSD Storage">
+                <div class="card-content">
+                    <div class="card-title">4. SSD (Solid State Drive)</div>
+                    <p class="card-text">Penyimpanan permanen modern berbasis flash memory dengan kecepatan baca/tulis yang sangat tinggi.</p>
+                </div>
+            </div>
+
+            <!-- 5. Harddisk -->
+            <div class="card">
+                <img src="https://images.unsplash.com/photo-1531492746076-161ca9bcad58?w=500" alt="HDD Storage">
+                <div class="card-content">
+                    <div class="card-title">5. HDD (Harddisk Drive)</div>
+                    <p class="card-text">Media penyimpanan sekunder berkapasitas besar menggunakan piringan magnetik untuk arsip berkas.</p>
+                </div>
+            </div>
+
+            <!-- 6. Power Supply -->
+            <div class="card">
+                <img src="https://images.unsplash.com/photo-1587202372775-e229f172b9d7?w=500" alt="Power Supply">
+                <div class="card-content">
+                    <div class="card-title">6. Power Supply (PSU)</div>
+                    <p class="card-text">Mengubah arus listrik AC dari stopkontak menjadi arus DC untuk menyuplai daya ke komponen PC.</p>
+                </div>
+            </div>
+
+            <!-- 7. GPU -->
+            <div class="card">
+                <img src="https://images.unsplash.com/photo-1550745165-9bc0b252726f?w=500" alt="VGA Card GPU">
+                <div class="card-content">
+                    <div class="card-title">7. Kartu Grafis (GPU / VGA)</div>
+                    <p class="card-text">Perangkat keras yang mengolah dan merender data grafis visual, video, serta tampilan 3D ke monitor.</p>
+                </div>
+            </div>
+
+            <!-- 8. CPU Cooler Fan -->
+            <div class="card">
+                <img src="https://images.unsplash.com/photo-1587202372634-32705e3bf49c?w=500" alt="CPU Air Cooler">
+                <div class="card-content">
+                    <div class="card-title">8. CPU Air Cooler</div>
+                    <p class="card-text">Pendingin berbahan heatsink dan kipas yang menyerap serta membuang panas dari permukaan CPU.</p>
+                </div>
+            </div>
+
+            <!-- 9. Liquid Cooler -->
+            <div class="card">
+                <img src="https://images.unsplash.com/photo-1587202372583-49330a15584d?w=500" alt="Liquid Cooler AIO">
+                <div class="card-content">
+                    <div class="card-title">9. Liquid Cooler (AIO)</div>
+                    <p class="card-text">Sistem pendingin berbasis cairan yang mengalirkan panas CPU menuju radiator untuk didinginkan.</p>
+                </div>
+            </div>
+
+            <!-- 10. Casing PC -->
+            <div class="card">
+                <img src="https://images.unsplash.com/photo-1587202372775-e229f172b9d7?w=500" alt="Casing PC">
+                <div class="card-content">
+                    <div class="card-title">10. Casing PC</div>
+                    <p class="card-text">Wadah berbahan logam/akrilik tempat menempelkan dan melindungi seluruh komponen internal PC.</p>
+                </div>
+            </div>
+
+            <!-- 11. Monitor -->
+            <div class="card">
+                <img src="https://images.unsplash.com/photo-1527443224154-c4a3942d3acf?w=500" alt="Monitor">
+                <div class="card-content">
+                    <div class="card-title">11. Monitor</div>
+                    <p class="card-text">Perangkat output antarmuka visual tempat menampilkan sistem operasi dan hasil proses komputer.</p>
+                </div>
+            </div>
+
+            <!-- 12. Keyboard -->
+            <div class="card">
+                <img src="https://images.unsplash.com/photo-1587829741301-dc798b83add3?w=500" alt="Keyboard">
+                <div class="card-content">
+                    <div class="card-title">12. Keyboard</div>
+                    <p class="card-text">Perangkat input papan ketik untuk memasukkan huruf, angka, simbol, dan instruksi perintah.</p>
+                </div>
+            </div>
+
+            <!-- 13. Mouse -->
+            <div class="card">
+                <img src="https://images.unsplash.com/photo-1615663245857-ac93bb7c39e7?w=500" alt="Mouse">
+                <div class="card-content">
+                    <div class="card-title">13. Mouse</div>
+                    <p class="card-text">Perangkat penunjuk (pointing device) untuk menggerakkan kursor dan memilih item pada layar.</p>
+                </div>
+            </div>
+
+            <!-- 14. Kipas Casing -->
+            <div class="card">
+                <img src="https://images.unsplash.com/photo-1624705009806-647a0708d907?w=500" alt="Case Fan">
+                <div class="card-content">
+                    <div class="card-title">14. Kipas Casing (Case Fan)</div>
+                    <p class="card-text">Menjaga sirkulasi udara (airflow) di dalam casing dengan menarik udara dingin dan membuang udara panas.</p>
+                </div>
+            </div>
+
+            <!-- 15. Thermal Paste -->
+            <div class="card">
+                <img src="https://images.unsplash.com/photo-1591799264318-7e6ef8ddb7ea?w=500" alt="Thermal Paste">
+                <div class="card-content">
+                    <div class="card-title">15. Thermal Paste</div>
+                    <p class="card-text">Gel konduktif penghantar panas yang dioleskan di antara permukaan processor dan heatsink cooler.</p>
+                </div>
+            </div>
+
+            <!-- 16. Kartu Jaringan (NIC) -->
+            <div class="card">
+                <img src="https://images.unsplash.com/photo-1544197150-b99a580bb7a8?w=500" alt="Network Interface Card">
+                <div class="card-content">
+                    <div class="card-title">16. LAN Card (NIC)</div>
+                    <p class="card-text">Kartu adapter jaringan yang menghubungkan komputer ke jaringan lokal atau internet melalui kabel Ethernet.</p>
+                </div>
+            </div>
+
+            <!-- 17. Wi-Fi Card -->
+            <div class="card">
+                <img src="https://images.unsplash.com/photo-1544197150-b99a580bb7a8?w=500" alt="Wi-Fi Card PCIe">
+                <div class="card-content">
+                    <div class="card-title">17. Wi-Fi Card PCIe</div>
+                    <p class="card-text">Modul jaringan nirkabel internal yang dipasang pada slot PCIe untuk menangkap sinyal Wi-Fi.</p>
+                </div>
+            </div>
+
+            <!-- 18. Sound Card -->
+            <div class="card">
+                <img src="https://images.unsplash.com/photo-1591799264318-7e6ef8ddb7ea?w=500" alt="Sound Card">
+                <div class="card-content">
+                    <div class="card-title">18. Sound Card</div>
+                    <p class="card-text">Perangkat pengolah sinyal audio digital menjadi analog untuk dikeluarkan melalui speaker/headset.</p>
+                </div>
+            </div>
+
+            <!-- 19. Optical Drive (DVD-RW) -->
+            <div class="card">
+                <img src="https://images.unsplash.com/photo-1531492746076-161ca9bcad58?w=500" alt="Optical Drive DVD">
+                <div class="card-content">
+                    <div class="card-title">19. Optical Drive (DVD-RW)</div>
+                    <p class="card-text">Perangkat pembaca dan pemutar piringan hitam seperti CD, DVD, atau Blu-Ray Disc.</p>
+                </div>
+            </div>
+
+            <!-- 20. Speaker Komputer -->
+            <div class="card">
+                <img src="https://images.unsplash.com/photo-1545454675-3531b543be5d?w=500" alt="Speaker">
+                <div class="card-content">
+                    <div class="card-title">20. Speaker Komputer</div>
+                    <p class="card-text">Perangkat keras output audio yang merubah sinyal listrik menjadi getaran suara yang dapat didengar.</p>
+                </div>
+            </div>
+
+            <!-- 21. Webcam -->
+            <div class="card">
+                <img src="https://images.unsplash.com/photo-1587829741301-dc798b83add3?w=500" alt="Webcam">
+                <div class="card-content">
+                    <div class="card-title">21. Webcam</div>
+                    <p class="card-text">Kamera digital input yang mengambil gambar rekaman video secara langsung untuk rapat daring atau streaming.</p>
+                </div>
+            </div>
+
+            <!-- 22. Flashdisk / USB Drive -->
+            <div class="card">
+                <img src="https://images.unsplash.com/photo-1597872200969-2b65d56bd16b?w=500" alt="Flashdisk USB">
+                <div class="card-content">
+                    <div class="card-title">22. Flashdisk (USB Drive)</div>
+                    <p class="card-text">Penyimpanan portabel berukuran kecil yang mudah dibawa untuk memindahkan file antar perangkat.</p>
+                </div>
+            </div>
+
+            <!-- 23. Baterai CMOS -->
+            <div class="card">
+                <img src="https://images.unsplash.com/photo-1555680202-c86f0e12f086?w=500" alt="Baterai CMOS">
+                <div class="card-content">
+                    <div class="card-title">23. Baterai CMOS</div>
+                    <p class="card-text">Baterai koin kecil di motherboard untuk menyuplai daya pada chip BIOS agar pengaturan waktu dan tanggal tidak terisi ulang.</p>
+                </div>
+            </div>
+
+            <!-- 24. Cable Ties (Kabel Tis) -->
+            <div class="card">
+                <img src="https://images.unsplash.com/photo-1587202372775-e229f172b9d7?w=500" alt="Cable Ties">
+                <div class="card-content">
+                    <div class="card-title">24. Zip Ties (Manajemen Kabel)</div>
+                    <p class="card-text">Alat pengikat untuk mengelompokkan dan merapikan alur kabel di dalam casing PC agar aliran udara lancar.</p>
+                </div>
+            </div>
+
+            <!-- 25. UPS (Uninterruptible Power Supply) -->
+            <div class="card">
+                <img src="https://images.unsplash.com/photo-1587202372775-e229f172b9d7?w=500" alt="UPS Battery">
+                <div class="card-content">
+                    <div class="card-title">25. UPS (Cadangan Daya)</div>
+                    <p class="card-text">Perangkat penampung listrik sementara yang memberi waktu untuk mematikan komputer saat terjadi pemadaman listrik.</p>
+                </div>
+            </div>
+
+        </div>
+    </section>
+
+    <!-- BAGIAN 2: LANGKAH PERAKITAN -->
+    <section>
+        <h2>2. Langkah-Langkah Perakitan PC</h2>
+        <ol class="steps">
+            <li><strong>Persiapan Tempat & Alat:</strong> Siapkan obeng kembang (+), pasta termal, gelang antistatis, serta tempat kerja yang terang dan kering.</li>
+            <li><strong>Pemasangan CPU:</strong> Buka pengunci soket CPU pada motherboard, posisikan processor sesuai penanda segitiga kecil di sudutnya, lalu kunci kembali soket.</li>
+            <li><strong>Pemasangan RAM:</strong> Buka klip slot RAM (DIMM), posisikan takikan RAM sesuai jalur slot, tekan kedua ujung hingga terdengar bunyi "klik".</li>
+            <li><strong>Pemasangan CPU Cooler:</strong> Berikan sedikit pasta termal di tengah processor, pasang heatsink/fan di atasnya, lalu pasang kabel kipas ke socket <code>CPU_FAN</code>.</li>
+            <li><strong>Pemasangan Power Supply (PSU):</strong> Masukkan PSU pada kompartemen bawah casing PC, lalu kencangkan dengan 4 baut dari luar casing.</li>
+            <li><strong>Pemasangan Motherboard ke Casing:</strong> Pasang pelindung I/O Shield di belakang casing, pasang baut standoff, lalu tempatkan motherboard dan kencangkan baut-bautnya.</li>
+            <li><strong>Pemasangan SSD NVMe / SATA:</strong> Pasang SSD NVMe pada slot M.2 motherboard lalu kencangkan bautnya. Jika menggunakan SSD/HDD SATA, pasang drive pada bay casing.</li>
+            <li><strong>Pengabelan Power & Panel Depan:</strong> Tancapkan kabel 24-pin ATX power, 8-pin CPU power, kabel SATA power, serta kabel tombol Power/Reset/LED front panel.</li>
+            <li><strong>Pemasangan Graphics Card (GPU):</strong> Tancapkan GPU pada slot PCIe x16 utama motherboard, kunci kaitnya, kencangkan baut bracket, dan colok kabel daya PCIe dari PSU.</li>
+            <li><strong>Manajemen Kabel & POST Test:</strong> Rapikan jalur kabel dengan zip ties, tutup casing PC, hubungkan monitor, keyboard, serta daya listrik, lalu hidupkan PC untuk menguji tampilan BIOS (POST test).</li>
+        </ol>
+    </section>
+
+    <footer>
+        <p>Tugas Informatika | Dibuat menggunakan Editor Acode</p>
+    </footer>
+
+</body>
+</html>
